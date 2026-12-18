@@ -1,20 +1,43 @@
-### Arli Vuglizov — Senior Fullstack PHP Developer
+# Arli Vuglizov
 
-15+ years building backends in Laravel, Symfony and plain PHP. Currently on a LegalTech debt-recovery platform (Laravel 12 · PostgreSQL · Horizon · Reverb). Before that — tech lead of the core team on a Medical AI SaaS running on AWS Bedrock.
+**Senior Backend PHP Developer · Bishkek, Kyrgyzstan · Remote**
 
-**Backend** &nbsp;PHP 8 · Laravel 9–12 · Symfony 5–7 · REST API · DDD · Go
-**Frontend** &nbsp;Vue 3 (Composition API) · TypeScript · Quasar / Nuxt (SSR)
-**Data** &nbsp;MySQL / Aurora · PostgreSQL · Redis · OpenSearch / Elasticsearch · Typesense
-**Cloud** &nbsp;AWS (Bedrock, ECS Fargate, Lambda, SQS, Aurora) · Docker · Kubernetes · GitHub Actions
-**Quality** &nbsp;PHPStan level 9 · Psalm · Deptrac · PHPUnit + Paratest · PSR-12
+I build PHP services for busy production systems. Over 15 years, I've worked on publishing, healthcare and travel platforms, led a core engineering team and managed a development department of up to 15 people.
 
-#### Selected work
+At **Litnet (Kostyl Works)**, I work on book delivery, partner integrations and production reliability. I moved EPUB and MOBI generation out of mobile requests and into Kafka jobs so readers can check progress while large books are being prepared.
 
-- **[laravel_ddd](https://github.com/rleekg/laravel_ddd)** — Laravel 11 + Vue 3 / TypeScript, four-layer architecture with enforced dependency direction, queues, PHPStan level 9, Deptrac, Docker, CI
-- **[sailplay-php](https://github.com/rleekg/sailplay-php)** — framework-agnostic PHP client for the SailPlay loyalty API, published on Packagist as `15web/sailplay-sdk` (MIT): typed exceptions, functional tests, Dockerised dev env
-- **[symfony-starter-kit](https://github.com/rleekg/symfony-starter-kit)** — contributor to Studio 15's open-source Symfony 7 boilerplate: modular bounded contexts, Messenger / Scheduler, OpenAPI contract testing, full static-analysis suite
-- **Jrnys / Kinsyn Medical AI SaaS** *(private)* — event-driven system on 7 AWS SQS queues with DLQ and Redis distributed locks, thousands of medical records daily, zero event loss; 3 AI features on AWS Bedrock (Claude) in production
-- **GetExperience.com** *(private)* — Laravel 9 API built from scratch + Vue 3 / Quasar 2 SSR frontend, OpenSearch faceted search, Stripe, Kubernetes on GitLab CI
+[Email](mailto:web.arli@gmail.com) · [LinkedIn](https://www.linkedin.com/in/rleekg/) · [Telegram](https://t.me/rlee_kg)
 
-Bishkek, Kyrgyzstan · remote
-[web.arli@gmail.com](mailto:web.arli@gmail.com) · [t.me/rlee_kg](https://t.me/rlee_kg) · [linkedin.com/in/rleekg](https://www.linkedin.com/in/rleekg/)
+## Code to explore
+
+### [Laravel DDD — take-home assignment](https://github.com/rleekg/laravel_ddd)
+
+I used this take-home assignment to demonstrate domain-driven design in Laravel 11 with a Vue 3 frontend. Start with the [balance aggregate](https://github.com/rleekg/laravel_ddd/blob/master/backend/app/Domain/Balance/Aggregates/UserBalance.php) and its [unit tests](https://github.com/rleekg/laravel_ddd/blob/master/backend/tests/Unit/UserBalanceTest.php) to see how failed withdrawals leave the balance unchanged.
+
+GitHub Actions checks layer dependencies with Deptrac, runs PHPStan at level 9 and executes PHPUnit tests in parallel. It also checks code style with Pint and ESLint and builds the frontend with Vite.
+
+[![CI](https://github.com/rleekg/laravel_ddd/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/rleekg/laravel_ddd/actions/workflows/ci.yml)
+[Dependency rules](https://github.com/rleekg/laravel_ddd/blob/master/backend/deptrac.yaml) · [CI workflow](https://github.com/rleekg/laravel_ddd/blob/master/.github/workflows/ci.yml)
+
+### Studio 15 open source
+
+- [SailPlay PHP SDK](https://github.com/rleekg/sailplay-php) — a framework-independent loyalty API client. See the [tests](https://github.com/rleekg/sailplay-php/tree/main/tests) for request construction and serialization. [Upstream](https://github.com/15web/sailplay-php)
+- [Symfony Starter Kit](https://github.com/rleekg/symfony-starter-kit) — a modular project template. My fork tracks an earlier Symfony 6.1 version. Compare its [dependency rules](https://github.com/rleekg/symfony-starter-kit/blob/main/backend/deptrac.yaml) with the [upstream project](https://github.com/15web/symfony-starter-kit).
+
+## Selected production work
+
+These are commercial projects with private source code.
+
+- **Litnet** — restored a mobile API during an incident at roughly 20,000 requests per minute and documented the incident for the team.
+- **Jrnys / Kinsyn** — led the core team at Your Next Agency. Integrated Claude through Amazon Bedrock to draft replies for clinicians. Used SQS, Symfony Messenger and Redis locks to coordinate pharmacy updates.
+- **GetExperience** — built the Laravel booking API, implemented multilingual search with OpenSearch and integrated Stripe payments and refunds.
+- **PravoTeh** — monitored document generation and delivery with VictoriaMetrics and Grafana so the team could distinguish queue backlogs from downstream delivery failures.
+
+## Tools I use
+
+| Area | Technologies |
+| --- | --- |
+| Backend | PHP 8, Yii2, Laravel, Symfony |
+| Messaging and data | Kafka, RabbitMQ, SQS, MySQL, PostgreSQL, Redis, OpenSearch |
+| Infrastructure | AWS, Docker, Kubernetes, GitLab CI, Grafana |
+| Quality | PHPUnit, PHPStan, Deptrac, GitHub Actions |
